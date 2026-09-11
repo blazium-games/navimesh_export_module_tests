@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_mixed"]
+vertices = PackedVector3Array(0, 0, 0, 2, 0, 0, 0, 0, 2)
+polygons = [PackedInt32Array(0, 1, 2)]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_mixed"]
+vertices = PackedVector2Array(0, 0, 32, 0, 0, 32)
+polygons = [PackedInt32Array(0, 1, 2)]
+outlines = [PackedVector2Array(0, 0, 32, 0, 0, 32)]
+
+[node name="LevelMixed" type="Node"]
+
+[node name="World3D" type="Node3D" parent="."]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World3D"]
+navigation_mesh = SubResource("NavigationMesh_mixed")
+
+[node name="World2D" type="Node2D" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="World2D"]
+navigation_polygon = SubResource("NavigationPolygon_mixed")

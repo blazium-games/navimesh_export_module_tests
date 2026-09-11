@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_2d"]
+vertices = PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+outlines = [PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)]
+
+[node name="Level2D" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_2d")
+
+[node name="NavigationLink2D" type="NavigationLink2D" parent="."]
+start_position = Vector2(0, 0)
+end_position = Vector2(64, 0)
